@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 LOGIN = "myhts"
-REPOS = ["claude-kits", "claude-kits-boutique", "lombard"]
+REPOS = ["claude-kits", "lifeboat", "lombard"]
 WEEKS = 12
 
 entered = datetime.datetime.now(datetime.timezone.utc).date()
