@@ -13,7 +13,7 @@ systems whose answers can be checked. The three projects below are one piece of 
 ## The Works
 
 <p align="center">
-  <img src="assets/works.svg" width="100%" alt="A Plan of the Works. One: claude-kits, the method. Two: claude-kits-boutique, the proof, joined to it by a road marked 'proved on'. Three: lombard, the shop, joined by a road marked 'built with'. A coach travels from the method to the proof, returns, and goes on to the shop.">
+  <img src="assets/works.svg" width="100%" alt="A Plan of the Works. One: claude-kits, the method. Two: lifeboat, the rescue. Three: lombard, the shop. Each is joined to the method by a road marked 'built with'. A coach travels from the method to the rescue, returns, and goes on to the shop. Beside the rescue a rowing lifeboat puts out on engraved waves.">
 </p>
 
 ### I. [claude-kits](https://github.com/myhts/claude-kits), the method
@@ -23,27 +23,24 @@ systems whose answers can be checked. The three projects below are one piece of 
 - **What it delivers:** one ticket becomes one pull request of about 400 lines. Claude can't merge: a hook blocks
   merges and pushes to `main`. One reviewer knows the project and the other reads only the code, and in blind-graded
   tests each caught defects the other missed.
-- **What's coming:** fixes to project set-up for repositories with several languages and matrix CI, found by running
-  it on the boutique.
+- **What's coming:** a shorter flow, and with every change an explanation a person can read in a minute. Building
+  Lifeboat in two days showed where the flow is slow and where a change is hard to follow.
 
-### II. [claude-kits-boutique](https://github.com/myhts/claude-kits-boutique), the proof
+### II. [lifeboat](https://github.com/myhts/lifeboat), the rescue
 
-- **What it is:** Google's Online Boutique sample, 11 services in 5 languages, used to test claude-kits on a real
-  application, one stage at a time. It isn't affiliated with Google.
-- **What it delivers:** a record with every number measured. One command read all 11 services and found bugs nobody
-  asked it to find, then made each one happen. Among them: an order that ships for $0.00, a cart that loses an item
-  when two are added at once, an order charged twice, and a card number written to a log. Both runs cost $20.63 at
-  list price. There's a [live explorer](https://myhts.github.io/claude-kits-boutique/explorer/explorer.html).
-- **What's coming:** stage 4, features built end to end.
-  - **The fixes** for the bugs it found, each one planned, built test-first and reviewed.
-  - **A flash sale:** limited stock, a rush of buyers, and no unit sold twice. It's built in levels. Little's law
-    (requests in the system = arrival rate × time each one takes) says where a level runs out: one stock row locked
-    for 20 ms tops out near 50 reservations a second. The next level is built only when a load test shows the last
-    one failing: first a row per unit claimed with `SKIP LOCKED`, or Redis, then a waiting room.
-  - **Two of the bugs are rehearsals for it.** The lost cart item is the same read-then-write race that causes
-    overselling, and the double charge is the idempotency problem the sale's payment step has.
-  - **After that:** the reviewers tested on planted defects, a deploy with rollout and undo, and a retro on what it
-    cost.
+- **What it is:** a stand-in for an airline's passenger messages on the day its systems go down. It keeps its own
+  copy of the day's flights and passengers outside those systems, and takes over when they stop answering. Two AI
+  agents work inside it: one reads each update and works out the facts, the other reads what a passenger writes and
+  picks one action from a fixed list. Plain code owns the seats, the queue and the money. The airline and its
+  passengers are invented.
+- **What it delivers:** one disruption played twice on the same 9,000 simulated passengers, with Lifeboat and
+  without. With it, 16 people travel to the airport for nothing, against 922, and everyone is told what to do in ten
+  minutes, not three hours. It can't make seats, and it says so. You can [try it live](https://lifeboat.fly.dev) and
+  type to the agent as a passenger.
+- **How it was built:** in two days and 14 small pull requests with claude-kits, for the Fireworks Ultra-fast
+  Buildathon in December 2026. Coding agents wrote and reviewed the code. I chose the architecture from the options
+  laid out and merged every change.
+- **What's coming:** an eval set for the two agents, so their choices are measured and not read by eye.
 
 ### III. [lombard](https://github.com/myhts/lombard), the shop
 
@@ -62,7 +59,7 @@ systems whose answers can be checked. The three projects below are one piece of 
 ## The Week's Ledger
 
 <p align="center">
-  <img src="assets/ledger.svg" width="100%" alt="The week's ledger: the commits and merged pull requests of the last seven days for claude-kits, claude-kits-boutique and lombard, each with its last merged pull request, and a tally of contributions day by day for twelve weeks.">
+  <img src="assets/ledger.svg" width="100%" alt="The week's ledger: the commits and merged pull requests of the last seven days for claude-kits, lifeboat and lombard, each with its last merged pull request, and a tally of contributions day by day for twelve weeks.">
 </p>
 
 A workflow in this repository redraws the ledger each morning from GitHub's public record.
@@ -71,8 +68,8 @@ A workflow in this repository redraws the ledger each morning from GitHub's publ
 
 | | Now | Next | After that |
 |---|---|---|---|
-| **claude-kits** | Fixing what the boutique found in project set-up | The build and review steps, proved on the boutique | The deploy step, proved on the boutique |
-| **claude-kits-boutique** | Stages 1 to 3 done: the readers, the architecture, the set-up | Stage 4: the fixes, then a flash sale built in levels | The reviewers, shipping, the retro |
+| **claude-kits** | Noting what the two-day Lifeboat build showed | A shorter flow, with a plain explanation for every change | The deploy step, proved on a real project |
+| **lifeboat** | Entered in the Fireworks Ultra-fast Buildathon, December 2026 | An eval set for its two agents | The day every airline is stopped: designed, not built |
 | **lombard** | The walking skeleton, and the interface as a kit | The explainable version: seven slices, each with a number | The deployed shop, and first players |
 
 ## The Trade
@@ -85,5 +82,6 @@ A workflow in this repository redraws the ledger each morning from GitHub's publ
 ## Call at the Shop
 
 Try [claude-kits](https://github.com/myhts/claude-kits) on a repository of your own and tell me where it breaks: an
-[issue](https://github.com/myhts/claude-kits/issues) is the best way to reach me. Lombard will open to invited
-players once it's deployed.
+[issue](https://github.com/myhts/claude-kits/issues) is the best way to reach me. [Lifeboat](https://lifeboat.fly.dev)
+is open now: press Start replay, then type to it as a passenger. Lombard will open to invited players once it's
+deployed.

@@ -1,6 +1,7 @@
-"""A Plan of the Works, with a coach that travels the roads between the three premises.
+"""A Plan of the Works, with a coach that travels the roads between the three premises, and a boat putting out.
 
-The coach goes from the method to the proof, returns, and goes on to the shop: the order the work itself takes.
+The coach goes from the method to the rescue, returns, and goes on to the shop: the order the work itself takes.
+The boat is a map-maker's vignette for the rescue: a rowing lifeboat on engraved waves, rocking gently.
 """
 import pathlib
 import sys
@@ -8,6 +9,7 @@ import sys
 from svglib import INK, INK_SOFT, PAPER, WAX, compass, paper, plate, pressed, svg, text
 
 W, H = 1000, 620
+CREST = 10  # the width of one wave crest; a row that slides by this much looks the same, so the sea can roll for ever
 # The two roads, each from the foot of the method down to one of the other premises.
 ROAD_A = ((430, 244), (330, 300), (250, 330), (240, 420))
 ROAD_B = ((570, 244), (670, 300), (750, 330), (760, 420))
@@ -85,7 +87,7 @@ steps = [
     (la - SHORT - FADE, 1, (la - SHORT - CLEAR - 2 * FADE) / SPEED),
     (la - SHORT, 0, FADE / SPEED),
     (la, 0, 0.3),
-    (la, 0, 1.4),  # at the proof; it turns round here, out of sight
+    (la, 0, 1.4),  # at the rescue; it turns round here, out of sight
     (la + SHORT, 0, 0.3),
     (la + SHORT + FADE, 1, FADE / SPEED),
     (2 * la - CLEAR - FADE, 1, (la - SHORT - CLEAR - 2 * FADE) / SPEED),
@@ -100,7 +102,7 @@ steps = [
 loop = sum(seconds for _, _, seconds in steps)
 TURN = 5  # the step in which it turns round
 
-# Two coaches follow the same timeline: one drawn facing left for the way out to the proof, one facing right for the
+# Two coaches follow the same timeline: one drawn facing left for the way out to the rescue, one facing right for the
 # way back and on to the shop. Each is in sight only on its own legs. A single coach flipped by a second animation
 # could fall out of step with the movement and travel backwards.
 out_frames, back_frames, clock = ["0%{offset-distance:0%;opacity:0}"], ["0%{offset-distance:0%;opacity:0}"], 0.0
@@ -117,7 +119,79 @@ CSS = f"""
 @supports not (offset-path:path("M0 0")){{.coach{{display:none}}}}
 @keyframes out{{{"".join(out_frames)}}}
 @keyframes back{{{"".join(back_frames)}}}
+.boat{{transform-origin:0 0;animation:rock 4.6s ease-in-out infinite alternate}}
+.oar{{animation:pull 1.7s ease-in-out infinite alternate}}
+.pennant{{transform-origin:45px -27.5px;animation:flutter 1.1s ease-in-out infinite alternate}}
+.sea1{{animation:roll 2.6s linear infinite}}
+.sea2{{animation:roll 3.8s linear infinite reverse}}
+.sea3{{animation:roll 5.2s linear infinite}}
+@keyframes rock{{0%{{transform:translateY(.8px) rotate(-2.6deg)}}100%{{transform:translateY(-.8px) rotate(2.6deg)}}}}
+@keyframes pull{{0%{{transform:rotate(-9deg)}}100%{{transform:rotate(8deg)}}}}
+@keyframes flutter{{0%{{transform:skewY(-7deg) scaleX(1)}}100%{{transform:skewY(6deg) scaleX(.88)}}}}
+@keyframes roll{{0%{{transform:translateX(0)}}100%{{transform:translateX(-{CREST}px)}}}}
 """
+
+
+def scallops(x, y, count, size=CREST, lift=4.5):
+    """One engraved row of waves: count small crests, starting at (x, y)."""
+    return f'M{x} {y} ' + " ".join(f"q{size / 2} {-lift} {size} 0" for _ in range(count))
+
+
+def boat(x, y):
+    """A rowing lifeboat heading right, its waterline at (x, y): high ends, five oars, a steersman, a wax pennant.
+
+    Four things move: the boat rocks, the oars pull, the pennant flutters and the sea rolls. Each row of waves slides
+    by one crest and starts again, behind a mask that fades its ends, so the rows never seem to begin or stop.
+    """
+    seats = ((-24, -5.6), (-12, -4.1), (0, -3.6), (12, -4.1), (24, -5.6))
+    rowers = "".join(
+        f'<circle cx="{ox + 3}" cy="{top - 5.2:.1f}" r="2.2" fill="{INK}"/>'
+        f'<path d="M{ox + 3} {top - 3.4:.1f} V{top + 1:.1f}" stroke="{INK}" stroke-width="2.4"/>'
+        for ox, top in seats
+    )
+    # Each oar runs from the rower's hands to the water: pale where it crosses the dark hull, dark below it.
+    oars = ""
+    for ox, top in seats:
+        x0, y0, x1, y1 = ox + 4, top - 1.5, ox - 10, 10
+        t = (5 - y0) / (y1 - y0)  # where the oar leaves the hull's lower edge, at y = 5
+        xm = x0 + t * (x1 - x0)
+        oars += (
+            f'<g class="oar" style="transform-origin:{x0}px {y0:.1f}px">'
+            f'<path d="M{x0} {y0:.1f} L{xm:.1f} 5" stroke="{PAPER}" stroke-width="1"/>'
+            f'<path d="M{xm:.1f} 5 L{x1} {y1}" stroke="{INK}" stroke-width="1"/>'
+            f'<path d="M{x1 + 2.6} {y1 - 2.8} L{x1} {y1}" stroke="{INK}" stroke-width="2.3" stroke-linecap="round"/>'
+            f"</g>"
+        )
+    return f"""
+<defs>
+  <linearGradient id="sea-fade" gradientUnits="userSpaceOnUse" x1="-96" y1="0" x2="96" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".16" stop-color="#fff"/>
+    <stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="sea" maskUnits="userSpaceOnUse" x="-96" y="-12" width="192" height="44">
+    <rect x="-96" y="-12" width="192" height="44" fill="url(#sea-fade)"/>
+  </mask>
+</defs>
+<g transform="translate({x} {y}) scale(1.15)">
+  <g mask="url(#sea)" fill="none" stroke="{INK}" stroke-linecap="round" stroke-width=".9" opacity=".55">
+    <path class="sea3" d="{scallops(-100, 1, 21)}"/>
+  </g>
+  <g class="boat">
+    <path d="M-38 -9 L-64 7" stroke="{INK}" stroke-width="1.1" stroke-linecap="round"/>
+    <circle cx="-41" cy="-20.5" r="2.4" fill="{INK}"/><path d="M-41 -18.5 V-9" stroke="{INK}" stroke-width="2.6"/>
+    <path d="M45 -13 V-31" stroke="{INK}" stroke-width="1"/>
+    <path class="pennant" d="M45 -31 L58 -27.5 L45 -24Z" fill="{WAX}"/>
+    {rowers}
+    <path d="M-53 -17.5 Q-49 -2 -37 5 L37 5 Q49 -2 53 -17.5 Q27 -3 0 -3 Q-27 -3 -53 -17.5Z" fill="{INK}"/>
+    <path d="M-47.5 -9.4 Q-24 1.2 0 1.2 Q24 1.2 47.5 -9.4" fill="none" stroke="{PAPER}" stroke-width="1.1"/>
+    {oars}
+  </g>
+  <g mask="url(#sea)" fill="none" stroke="{INK}" stroke-linecap="round">
+    <path class="sea1" d="{scallops(-100, 8, 21)}" stroke-width="1.1"/>
+    <path class="sea2" d="{scallops(-105, 14.5, 22)}" stroke-width=".9" opacity=".75"/>
+    <path class="sea3" d="{scallops(-100, 21, 21)}" stroke-width=".8" opacity=".5"/>
+  </g>
+</g>"""
 
 def coach(leg, mirror):
     """A coach and one horse, with the wheels resting on the road's centre line. Drawn facing right; mirror turns it."""
@@ -145,18 +219,19 @@ body = f"""
 {compass(500, 392, 42)}
 {pressed("fell", "A Plan of the Works", 42, 500, 66)}
 {text("fell-it", "three premises, and the roads between them", 18, 500, 92, fill=INK_SOFT)}
-<g transform="rotate(-27 246 272)">{text("fell-it", "proved on", 18, 246, 272)}</g>
+<g transform="rotate(-27 246 272)">{text("fell-it", "built with", 18, 246, 272)}</g>
+{boat(130, 352)}
 <g transform="rotate(27 754 272)">{text("fell-it", "built with", 18, 754, 272)}</g>
 {coach("out", True)}{coach("back", False)}
 {premise(255, 112, 490, "m", "I", "The Method", "claude-kits", ["A delivery flow for Claude Code: plan it, build it test-first,", "have two agents review it. A person merges."])}
-{premise(40, 420, 400, "pr", "II", "The Proof", "claude-kits-boutique", ["The method run on an 11-service shop in five", "languages, with every number measured."])}
+{premise(40, 420, 400, "pr", "II", "The Rescue", "lifeboat", ["AI agents that tell stranded airline passengers", "what to do, before they leave home."])}
 {premise(560, 420, 400, "sh", "III", "The Shop", "lombard", ["An AI pawnbroker in 1750s London. It prices", "goods from real Old Bailey trials, and cites them."])}
-{text("fell-it", "What the proof finds returns to the method as issues. The shop is built with the result.", 17, 500, 584, fill=INK_SOFT)}
+{text("fell-it", "Both are built with the method, and what each build teaches returns to it.", 17, 500, 584, fill=INK_SOFT)}
 """
 
 label = (
-    "A Plan of the Works. One: claude-kits, the method. Two: claude-kits-boutique, the proof, joined to it by a road "
-    "marked 'proved on'. Three: lombard, the shop, joined by a road marked 'built with'. A coach travels from the "
-    "method to the proof, returns, and goes on to the shop."
+    "A Plan of the Works. One: claude-kits, the method. Two: lifeboat, the rescue. Three: lombard, the shop. Each is "
+    "joined to the method by a road marked 'built with'. A coach travels from the method to the rescue, returns, "
+    "and goes on to the shop. Beside the rescue a rowing lifeboat puts out on engraved waves."
 )
 pathlib.Path(sys.argv[1]).write_text(svg(W, H, body, CSS, label), encoding="utf-8")
