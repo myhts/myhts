@@ -35,8 +35,8 @@ systems whose answers can be checked. The three projects below are one piece of 
   passengers are invented.
 - **What it delivers:** one disruption played twice on the same 9,000 simulated passengers, with Lifeboat and
   without. With it, 16 people travel to the airport for nothing, against 922, and everyone is told what to do in ten
-  minutes, not three hours. It can't make seats, and it says so. You can [try it live](https://lifeboat.fly.dev) and
-  type to the agent as a passenger.
+  minutes, not three hours. It can't make seats, and it says so. It runs on your own machine with one
+  command and no key; the [README](https://github.com/myhts/lifeboat#try-it-in-one-minute) shows how.
 - **How it was built:** in two days and 14 small pull requests with claude-kits, for the Fireworks Ultra-fast
   Buildathon in December 2026. Coding agents wrote and reviewed the code. I chose the architecture from the options
   laid out and merged every change.
@@ -82,6 +82,7 @@ A workflow in this repository redraws the ledger each morning from GitHub's publ
 ## Call at the Shop
 
 Try [claude-kits](https://github.com/myhts/claude-kits) on a repository of your own and tell me where it breaks: an
-[issue](https://github.com/myhts/claude-kits/issues) is the best way to reach me. [Lifeboat](https://lifeboat.fly.dev)
-is open now: press Start replay, then type to it as a passenger. Lombard will open to invited players once it's
+[issue](https://github.com/myhts/claude-kits/issues) is the best way to reach me.
+[Lifeboat](https://github.com/myhts/lifeboat#try-it-in-one-minute) runs on your own machine with one command: press
+Start replay, then type to it as a passenger. Lombard will open to invited players once it's
 deployed.
