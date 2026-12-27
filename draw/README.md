@@ -9,10 +9,12 @@ plain CSS inside the file. Visitors whose system asks for reduced motion see the
 | Script | Draws | Motion |
 |---|---|---|
 | `card.py` | `assets/card.svg`, the trade card | The owlet looks about, blinks and chirps; the seal presses in once |
-| `works.py` | `assets/works.svg`, the plan of the works | A coach travels the roads; a lifeboat rows on a rolling sea |
+| `works.py` | `assets/works.svg`, the plan of the works | A red London bus drives the road, stopping and turning round; a man-of-war sails on a rolling sea and fires her signal gun |
 | `fetch.py`, then `ledger.py` | `assets/ledger.svg`, the week's ledger | The date stamp presses in once; the latest day glows |
 | `rule.py` | `assets/rule.svg`, the brass rule | None |
 | `owlet.py` | Nothing by itself: the owlet, its letters and its motion, which `card.py` places | |
+| `bus.py` | Nothing by itself: the bus, its stops and its motion, which `works.py` places | |
+| `ship.py` | Nothing by itself: the ship, her sea and their motion, which `works.py` places | |
 | `svglib.py` | Nothing by itself: the paper, borders and lettering the others share | |
 
 ## Redrawing
