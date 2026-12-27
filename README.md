@@ -13,7 +13,7 @@ systems whose answers can be checked. The three projects below are one piece of 
 ## The Works
 
 <p align="center">
-  <img src="assets/works.svg" width="100%" alt="A Plan of the Works. One: claude-kits, the method. Two: lifeboat, the rescue. Three: lombard, the shop. Each is joined to the method by a road marked 'built with'. A coach travels from the method to the rescue, returns, and goes on to the shop. Beside the rescue a rowing lifeboat puts out on engraved waves.">
+  <img src="assets/works.svg" width="100%" alt="A Plan of the Works. One: claude-kits, the method. Two: lifeboat, the rescue. Three: lombard, the shop. Each is joined to the method by a road marked 'built with'. An old red London bus drives from the method to the rescue, returns, and goes on to the shop. Beside the rescue a British man-of-war of the 1750s sails on engraved waves, her boat in tow.">
 </p>
 
 ### I. [claude-kits](https://github.com/myhts/claude-kits), the method
